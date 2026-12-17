@@ -6,6 +6,16 @@ import coffeeMugImg from "../assets/products/coffee-mug.svg";
 import mechKeyboardImg from "../assets/products/mech-keyboard.svg";
 import ancHeadsetImg from "../assets/products/anc-headset.svg";
 import laptopStandImg from "../assets/products/laptop-stand.svg";
+import wirelessMouseImg from "../assets/products/wireless-mouse.svg";
+import monitor4kImg from "../assets/products/monitor-4k.svg";
+import usbHubImg from "../assets/products/usb-hub.svg";
+import ssdNvmeImg from "../assets/products/ssd-nvme.svg";
+import webcam4kImg from "../assets/products/webcam-4k.svg";
+import smartwatchImg from "../assets/products/smartwatch.svg";
+import powerbankImg from "../assets/products/powerbank.svg";
+import deskLampImg from "../assets/products/desk-lamp.svg";
+import bluetoothSpeakerImg from "../assets/products/bluetooth-speaker.svg";
+import tabletProImg from "../assets/products/tablet-pro.svg";
 
 export const initialPosts = [
   {
@@ -113,7 +123,7 @@ export const initialPosts = [
     author: "Đặng Khánh Linh",
     role: "QA Automation",
     time: "14:20",
-    content: "Pass lại bàn phím cơ layout 75% gõ cực êm, phù hợp làm việc văn phòng và lập trình.",
+    content: "Pass lại bàn phím cơ layout 75% kết nối Bluetooth 3 thiết bị, gõ cực êm cho văn phòng và lập trình.",
     likes: 31,
     liked: false,
     product: {
@@ -140,7 +150,7 @@ export const initialPosts = [
     product: {
       id: 107,
       name: "Tai Nghe Chống Ồn Studio ANC",
-      category: "Thiết bị",
+      category: "Âm thanh",
       price: 1250000,
       image: ancHeadsetImg,
       stock: "Còn 5 cái"
@@ -160,13 +170,208 @@ export const initialPosts = [
     product: {
       id: 108,
       name: "Giá Đỡ Laptop Hợp Kim Nhôm",
-      category: "Thiết bị",
+      category: "Phụ kiện",
       price: 245000,
       image: laptopStandImg,
       stock: "Còn hàng"
     },
     comments: [
       { id: 8001, author: "Nguyễn Minh Anh", time: "16:20", text: "Chắc chắn lắm, dùng cho laptop 15.6 inch thoải mái." }
+    ]
+  },
+  {
+    id: 9,
+    author: "Phan Đức Mạnh",
+    role: "Mobile Developer",
+    time: "16:30",
+    content: "Chuột công thái học không dây MX Pro hỗ trợ cuộn siêu tốc, dùng cả ngày không bị đau cổ tay.",
+    likes: 29,
+    liked: false,
+    product: {
+      id: 109,
+      name: "Chuột Không Dây Công Thái Học MX Pro",
+      category: "Thiết bị",
+      price: 750000,
+      image: wirelessMouseImg,
+      stock: "Còn hàng"
+    },
+    comments: [
+      { id: 9001, author: "Lê Hoài Nam", time: "16:42", text: "Con này sạc USB-C dùng cả tháng mới phải sạc lại." }
+    ]
+  },
+  {
+    id: 10,
+    author: "Ngô Hải Yến",
+    role: "Tech Lead",
+    time: "17:00",
+    content: "Màn hình 27 inch 4K IPS chuẩn màu 99% sRGB, chia 2 cửa sổ VS Code và trình duyệt cực đã!",
+    likes: 45,
+    liked: false,
+    product: {
+      id: 110,
+      name: "Màn Hình Lập Trình 27\" 4K IPS",
+      category: "Thiết bị",
+      price: 6890000,
+      image: monitor4kImg,
+      stock: "Còn 2 cái"
+    },
+    comments: [
+      { id: 10001, author: "Trần Quốc Bảo", time: "17:12", text: "Có cổng Type-C xuất hình kiêm sạc laptop luôn không chị?" },
+      { id: 10002, author: "Ngô Hải Yến", time: "17:15", text: "Có sạc ngược 65W luôn nhé, rất gọn bàn làm việc!" }
+    ]
+  },
+  {
+    id: 11,
+    author: "Đỗ Thành Đạt",
+    role: "Cloud Architect",
+    time: "17:30",
+    content: "Hub chuyển đổi USB-C 8-in-1 vỏ nhôm tản nhiệt tốt, đầy đủ HDMI 4K, LAN RJ45 và sạc nhanh PD 100W.",
+    likes: 21,
+    liked: false,
+    product: {
+      id: 111,
+      name: "Hub Chuyển Đổi USB-C 8-in-1 100W",
+      category: "Phụ kiện",
+      price: 490000,
+      image: usbHubImg,
+      stock: "Còn hàng"
+    },
+    comments: []
+  },
+  {
+    id: 12,
+    author: "Trịnh Ngọc Mai",
+    role: "System Admin",
+    time: "18:05",
+    content: "Ổ cứng di động SSD NVMe 1TB tốc độ đọc 1050MB/s, backup source code và video 4K chỉ trong vài giây.",
+    likes: 34,
+    liked: false,
+    product: {
+      id: 112,
+      name: "Ổ Cứng Di Động SSD NVMe 1TB",
+      category: "Lưu trữ",
+      price: 1950000,
+      image: ssdNvmeImg,
+      stock: "Còn 4 cái"
+    },
+    comments: [
+      { id: 12001, author: "Võ Gia Huy", time: "18:19", text: "Nhỏ gọn bỏ túi quần được luôn, tốc độ copy rất nhanh." }
+    ]
+  },
+  {
+    id: 13,
+    author: "Lý Minh Khôi",
+    role: "Scrum Master",
+    time: "18:40",
+    content: "Webcam 4K tự động lấy nét và lọc ồn micro kép, họp stand-up hay thuyết trình đồ án rõ nét từng chi tiết.",
+    likes: 17,
+    liked: false,
+    product: {
+      id: 113,
+      name: "Webcam 4K Auto-Focus Họp Online",
+      category: "Thiết bị",
+      price: 1120000,
+      image: webcam4kImg,
+      stock: "Còn hàng"
+    },
+    comments: []
+  },
+  {
+    id: 14,
+    author: "Tạ Phương Anh",
+    role: "Security Engineer",
+    time: "19:10",
+    content: "Đồng hồ thông minh TechWatch Ultra đo nhịp tim, nhắc đứng dậy vận động khi ngồi code quá 1 tiếng.",
+    likes: 38,
+    liked: false,
+    product: {
+      id: 114,
+      name: "Đồng Hồ Thông Minh TechWatch Ultra",
+      category: "Thiết bị",
+      price: 2490000,
+      image: smartwatchImg,
+      stock: "Còn 3 cái"
+    },
+    comments: [
+      { id: 14001, author: "Phạm Thu Hà", time: "19:22", text: "Thiết kế đẹp quá, có chống nước đi mưa không bạn?" }
+    ]
+  },
+  {
+    id: 15,
+    author: "Chu Quang Vinh",
+    role: "Android Dev",
+    time: "19:45",
+    content: "Pin sạc dự phòng 20.000mAh công suất 65W sạc được cả MacBook, laptop Type-C lẫn điện thoại khi ra quán cafe.",
+    likes: 26,
+    liked: false,
+    product: {
+      id: 115,
+      name: "Sạc Dự Phòng 20.000mAh Sạc Nhanh 65W",
+      category: "Lưu trữ",
+      price: 690000,
+      image: powerbankImg,
+      stock: "Còn hàng"
+    },
+    comments: [
+      { id: 15001, author: "Hoàng Tuấn Kiệt", time: "19:58", text: "Cứu cánh mỗi lần cúp điện giữa lúc đang deploy!" }
+    ]
+  },
+  {
+    id: 16,
+    author: "Mai Thảo Vy",
+    role: "Frontend Intern",
+    time: "20:15",
+    content: "Đèn treo màn hình LED Bar chống chói, chỉnh được 3 tông màu sáng vàng/trắng bảo vệ mắt khi học bài tối.",
+    likes: 24,
+    liked: false,
+    product: {
+      id: 116,
+      name: "Đèn Treo Màn Hình Chống Cận LED Bar",
+      category: "Phụ kiện",
+      price: 420000,
+      image: deskLampImg,
+      stock: "Còn hàng"
+    },
+    comments: []
+  },
+  {
+    id: 17,
+    author: "Kiều Gia Bảo",
+    role: "Sound & Media",
+    time: "20:50",
+    content: "Loa Bluetooth Mini Studio âm bass ấm, kết nối ổn định 5.3, mở nhạc lofi ngồi code cực chill.",
+    likes: 20,
+    liked: false,
+    product: {
+      id: 117,
+      name: "Loa Bluetooth Mini Studio Bass",
+      category: "Âm thanh",
+      price: 580000,
+      image: bluetoothSpeakerImg,
+      stock: "Còn hàng"
+    },
+    comments: [
+      { id: 17001, author: "Bùi Thanh Thảo", time: "21:05", text: "Nhỏ mà âm thanh nghe rất trong trẻo!" }
+    ]
+  },
+  {
+    id: 18,
+    author: "Vũ Nhật Minh",
+    role: "AI Engineer",
+    time: "21:20",
+    content: "Máy tính bảng 11 inch kèm bút cảm ứng vẽ wireframe, ghi chú bài giảng và đọc tài liệu PDF siêu mượt.",
+    likes: 41,
+    liked: false,
+    product: {
+      id: 118,
+      name: "Máy Tính Bảng 11\" Kèm Bút Cảm Ứng",
+      category: "Thiết bị",
+      price: 7490000,
+      image: tabletProImg,
+      stock: "Còn 2 cái"
+    },
+    comments: [
+      { id: 18001, author: "Nguyễn Minh Anh", time: "21:30", text: "Vẽ sơ đồ thuật toán trên màn hình này chắc thích lắm!" }
     ]
   }
 ];

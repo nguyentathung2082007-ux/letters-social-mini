@@ -1,60 +1,67 @@
-// Component giỏ hàng: hiển thị sản phẩm kèm hình ảnh, số lượng và tổng tiền
-function Cart({ items, onIncrease, onDecrease, onRemove, onClear, onCheckout, onClose }) {
-  // Hàm reduce() cộng dồn (giá * số lượng) thành tổng tiền
+// Trang giỏ hàng tối giản nằm gọn trong cột trung tâm giống giao diện Threads
+function Cart({ items, onIncrease, onDecrease, onRemove, onClear, onCheckout, onGoToFeed }) {
   const totalPrice = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const totalCount = items.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <section className="cart-box">
-      <div className="cart-header">
+    <section className="cart-page">
+      <div className="cart-top-row">
         <div>
-          <h2>Giỏ hàng của bạn</h2>
-          <p className="cart-sub">Kiểm tra sản phẩm trước khi xác nhận đơn hàng</p>
+          <h3>Sản phẩm đã chọn ({totalCount})</h3>
+          <p className="cart-sub">Kiểm tra lại số lượng trước khi đặt hàng</p>
         </div>
-        <button className="secondary-btn" onClick={onClose}>
-          Đóng
-        </button>
+        {items.length > 0 && (
+          <button className="text-danger-btn" onClick={onClear}>
+            Xóa tất cả
+          </button>
+        )}
       </div>
 
       {items.length === 0 ? (
-        <p className="empty-text">Giỏ hàng đang trống. Hãy chọn sản phẩm từ bảng tin.</p>
+        <div className="empty-state">
+          <p>Giỏ hàng của bạn đang trống.</p>
+          <button className="black-btn" onClick={onGoToFeed}>
+            Quay lại bảng tin
+          </button>
+        </div>
       ) : (
         <>
           <ul className="cart-list">
             {items.map(item => (
               <li key={item.id} className="cart-item">
-                <div className="cart-item-main">
-                  <img src={item.image} alt={item.name} className="cart-thumb" />
-                  <div>
-                    <strong>{item.name}</strong>
-                    <p className="cart-price">
-                      {item.price.toLocaleString("vi-VN")}đ × {item.quantity}
-                    </p>
+                <img src={item.image} alt={item.name} className="cart-thumb" />
+
+                <div className="cart-item-info">
+                  <strong>{item.name}</strong>
+                  <span className="cart-unit-price">
+                    {item.price.toLocaleString("vi-VN")}đ
+                  </span>
+
+                  <div className="cart-controls">
+                    <button className="qty-btn" onClick={() => onDecrease(item.id)}>−</button>
+                    <span>{item.quantity}</span>
+                    <button className="qty-btn" onClick={() => onIncrease(item.id)}>+</button>
+                    <button className="text-danger-btn" onClick={() => onRemove(item.id)}>
+                      Xóa
+                    </button>
                   </div>
                 </div>
 
-                <div className="cart-controls">
-                  <button className="qty-btn" onClick={() => onDecrease(item.id)}>-</button>
-                  <span>{item.quantity}</span>
-                  <button className="qty-btn" onClick={() => onIncrease(item.id)}>+</button>
-                  <button className="delete-btn" onClick={() => onRemove(item.id)}>
-                    Xóa
-                  </button>
-                </div>
+                <strong className="cart-subtotal">
+                  {(item.price * item.quantity).toLocaleString("vi-VN")}đ
+                </strong>
               </li>
             ))}
           </ul>
 
-          <div className="cart-footer">
-            <div>
-              <span className="cart-total-label">Tổng thanh toán</span>
+          <div className="cart-summary">
+            <div className="cart-summary-row">
+              <span>Tổng cộng</span>
               <strong>{totalPrice.toLocaleString("vi-VN")}đ</strong>
             </div>
-            <div className="cart-actions">
-              <button className="secondary-btn" onClick={onClear}>
-                Xóa hết
-              </button>
-              <button onClick={onCheckout}>Xác nhận đặt hàng</button>
-            </div>
+            <button className="black-btn full-btn" onClick={onCheckout}>
+              Thanh toán ngay
+            </button>
           </div>
         </>
       )}

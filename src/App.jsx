@@ -7,28 +7,31 @@ import Cart from "./components/Cart";
 import Footer from "./components/Footer";
 import { initialPosts } from "./data/posts";
 
-const CATEGORIES = ["Tất cả", "Tài liệu", "Phụ kiện", "Đồng phục", "Thiết bị"];
+const CATEGORIES = ["Tất cả", "Thiết bị", "Phụ kiện", "Âm thanh", "Lưu trữ", "Tài liệu", "Đồng phục"];
 const POSTS_KEY = "letters_posts";
 const CART_KEY = "letters_cart";
 
-// Đọc danh sách bài viết (gồm lượt thích và bình luận) đã lưu trong localStorage
 function loadPosts() {
   try {
     const saved = localStorage.getItem(POSTS_KEY);
     if (!saved) return initialPosts;
     const parsed = JSON.parse(saved);
-    return parsed.map(post => {
-      const origin = initialPosts.find(item => item.id === post.id);
-      return origin
-        ? { ...post, product: { ...post.product, image: origin.product.image } }
-        : post;
+    // Giữ lại lượt thích & bình luận đã lưu của bài cũ, đồng thời tự thêm các sản phẩm mới cập nhật trong initialPosts
+    return initialPosts.map(origin => {
+      const oldPost = parsed.find(item => item.id === origin.id);
+      if (!oldPost) return origin;
+      return {
+        ...origin,
+        likes: oldPost.likes,
+        liked: oldPost.liked,
+        comments: oldPost.comments
+      };
     });
   } catch {
     return initialPosts;
   }
 }
 
-// Đọc giỏ hàng đã lưu trong localStorage
 function loadCart() {
   try {
     const saved = localStorage.getItem(CART_KEY);
@@ -44,30 +47,18 @@ function loadCart() {
 }
 
 function App() {
-  // Tab đang hiển thị: "home" (Trang chủ) hoặc "feed" (Bảng tin & Sản phẩm)
-  const [activeTab, setActiveTab] = useState("home");
-  // Danh sách bài viết (khởi tạo từ localStorage để F5 không bị mất bình luận & lượt thích)
+  // 4 tab giống app Threads: "feed" (Bảng tin), "search" (Tìm kiếm), "cart" (Giỏ hàng), "profile" (Trang cá nhân)
+  const [activeTab, setActiveTab] = useState("feed");
   const [posts, setPosts] = useState(loadPosts);
-  // Bật/tắt bảng tin
-  const [showFeed, setShowFeed] = useState(true);
-  // Từ khóa tìm kiếm và danh mục đang lọc
   const [keyword, setKeyword] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("Tất cả");
-  // Giỏ hàng (khởi tạo từ localStorage) và trạng thái đóng/mở giỏ
   const [cart, setCart] = useState(loadCart);
-  const [showCart, setShowCart] = useState(false);
 
-  // Các số liệu thống kê hiển thị trên Header và Dashboard Trang chủ
   const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
   const totalLikes = posts.reduce((sum, post) => sum + post.likes, 0);
   const totalComments = posts.reduce((sum, post) => sum + post.comments.length, 0);
 
-  // Lấy 2 sản phẩm có nhiều lượt thích nhất để giới thiệu ở Trang chủ
-  const featuredPosts = [...posts]
-    .sort((a, b) => b.likes - a.likes)
-    .slice(0, 2);
-
-  // Lọc bài viết theo cả danh mục và từ khóa tìm kiếm
+  // Lọc bài viết theo danh mục và từ khóa (áp dụng trên tab Tìm kiếm)
   const filteredPosts = posts.filter(post => {
     const matchCategory =
       selectedCategory === "Tất cả" || post.product.category === selectedCategory;
@@ -84,7 +75,6 @@ function App() {
     return matchCategory && matchKeyword;
   });
 
-  // Bấm thích / hủy thích bài viết
   function handleLike(id) {
     setPosts(prev =>
       prev.map(post => {
@@ -98,10 +88,9 @@ function App() {
     );
   }
 
-  // Thêm bình luận mới vào đúng bài viết theo postId
   function handleAddComment(postId, author, text) {
     const now = new Date();
-    const time = now.toTimeString().slice(0, 5); // Định dạng giờ:phút (VD: 09:45)
+    const time = now.toTimeString().slice(0, 5);
 
     setPosts(prev =>
       prev.map(post => {
@@ -120,7 +109,6 @@ function App() {
     );
   }
 
-  // Thêm sản phẩm vào giỏ
   function handleAddToCart(product) {
     setCart(prev => {
       const found = prev.find(item => item.id === product.id);
@@ -162,105 +150,114 @@ function App() {
   }
 
   function handleCheckout() {
-    alert("Đặt hàng thành công! Cảm ơn bạn đã sử dụng Letters Workspace.");
+    alert("Đặt hàng thành công!");
     setCart([]);
-    setShowCart(false);
   }
 
-  // Tự động lưu bài viết (lượt thích & bình luận) vào localStorage mỗi khi posts thay đổi
   useEffect(() => {
     localStorage.setItem(POSTS_KEY, JSON.stringify(posts));
   }, [posts]);
 
-  // Tự động lưu giỏ hàng vào localStorage mỗi khi cart thay đổi
   useEffect(() => {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
   }, [cart]);
 
   useEffect(() => {
-    if (activeTab === "home") {
-      document.title = "Letters Workspace - Trang chủ cá nhân";
-    } else {
-      document.title = `Letters Workspace - ${filteredPosts.length} sản phẩm`;
-    }
-  }, [activeTab, filteredPosts.length]);
+    const titles = {
+      feed: "Dành cho bạn • Letters",
+      search: "Tìm kiếm • Letters",
+      cart: `Giỏ hàng (${totalItems}) • Letters`,
+      profile: "Nguyễn Tất Hùng (@nguyentathung)"
+    };
+    document.title = titles[activeTab];
+  }, [activeTab, totalItems]);
+
+  const pageHeading = {
+    feed: "Dành cho bạn",
+    search: "Tìm kiếm",
+    cart: "Giỏ hàng",
+    profile: "Trang cá nhân"
+  }[activeTab];
 
   return (
-    <>
+    <div className="app-shell">
       <Header
         activeTab={activeTab}
         onChangeTab={setActiveTab}
         cartCount={totalItems}
-        onToggleCart={() => setShowCart(prev => !prev)}
       />
 
-      <main className="page">
-        {showCart && (
-          <Cart
-            items={cart}
-            onIncrease={handleIncrease}
-            onDecrease={handleDecrease}
-            onRemove={handleRemove}
-            onClear={handleClearCart}
-            onCheckout={handleCheckout}
-            onClose={() => setShowCart(false)}
-          />
-        )}
+      <div className="main-column">
+        <div className="top-bar">
+          <h2>{pageHeading}</h2>
+        </div>
 
-        {activeTab === "home" ? (
-          <HomePage
-            totalPosts={posts.length}
-            totalLikes={totalLikes}
-            totalComments={totalComments}
-            cartCount={totalItems}
-            featuredPosts={featuredPosts}
-            onGoToFeed={() => setActiveTab("feed")}
-            onOpenCart={() => setShowCart(true)}
-          />
-        ) : (
-          <>
-            {/* Thanh tìm kiếm và nút ẩn/hiện bảng tin */}
-            <div className="toolbar">
-              <SearchBar keyword={keyword} onSearch={setKeyword} />
-              <button
-                className="secondary-btn"
-                onClick={() => setShowFeed(prev => !prev)}
-              >
-                {showFeed ? "Ẩn bảng tin" : "Hiện bảng tin"}
-              </button>
-            </div>
+        <main className="thread-container">
+          {activeTab === "feed" && (
+            <NewsFeed
+              posts={posts}
+              onLike={handleLike}
+              onAddToCart={handleAddToCart}
+              onAddComment={handleAddComment}
+            />
+          )}
 
-            {/* Bộ lọc danh mục sản phẩm */}
-            <div className="category-bar">
-              {CATEGORIES.map(category => (
-                <button
-                  key={category}
-                  className={
-                    selectedCategory === category
-                      ? "category-pill active"
-                      : "category-pill"
-                  }
-                  onClick={() => setSelectedCategory(category)}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
-
-            {showFeed && (
+          {activeTab === "search" && (
+            <>
+              <div className="search-panel">
+                <SearchBar keyword={keyword} onSearch={setKeyword} />
+                <div className="category-bar">
+                  {CATEGORIES.map(category => (
+                    <button
+                      key={category}
+                      className={
+                        selectedCategory === category
+                          ? "category-pill active"
+                          : "category-pill"
+                      }
+                      onClick={() => setSelectedCategory(category)}
+                    >
+                      {category}
+                    </button>
+                  ))}
+                </div>
+              </div>
               <NewsFeed
                 posts={filteredPosts}
                 onLike={handleLike}
                 onAddToCart={handleAddToCart}
                 onAddComment={handleAddComment}
               />
-            )}
-          </>
-        )}
-      </main>
+            </>
+          )}
 
-      <Footer />
-    </>
+          {activeTab === "cart" && (
+            <Cart
+              items={cart}
+              onIncrease={handleIncrease}
+              onDecrease={handleDecrease}
+              onRemove={handleRemove}
+              onClear={handleClearCart}
+              onCheckout={handleCheckout}
+              onGoToFeed={() => setActiveTab("feed")}
+            />
+          )}
+
+          {activeTab === "profile" && (
+            <HomePage
+              totalPosts={posts.length}
+              totalLikes={totalLikes}
+              totalComments={totalComments}
+              cartCount={totalItems}
+              onGoToFeed={() => setActiveTab("feed")}
+              onOpenCart={() => setActiveTab("cart")}
+            />
+          )}
+        </main>
+
+        <Footer />
+      </div>
+    </div>
   );
 }
 

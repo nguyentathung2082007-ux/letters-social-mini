@@ -7,28 +7,25 @@ function NewsFeed({ posts, onLike, onAddToCart, onAddComment }) {
     return () => console.log("NewsFeed unmounted");
   }, []);
 
-  return (
-    <section className="feed">
-      <div className="feed-header">
-        <h2>Bảng tin &amp; Sản phẩm nội bộ</h2>
-        <span className="feed-count">{posts.length} bài đăng</span>
+  if (posts.length === 0) {
+    return (
+      <div className="empty-state">
+        <p>Không tìm thấy bài đăng nào phù hợp.</p>
       </div>
+    );
+  }
 
-      {posts.length === 0 ? (
-        <div className="empty-card">
-          <p className="empty-text">Không tìm thấy bài viết hoặc sản phẩm phù hợp.</p>
-        </div>
-      ) : (
-        posts.map(post => (
-          <PostCard
-            key={post.id}
-            post={post}
-            onLike={onLike}
-            onAddToCart={onAddToCart}
-            onAddComment={onAddComment}
-          />
-        ))
-      )}
+  return (
+    <section className="thread-feed">
+      {posts.map(post => (
+        <PostCard
+          key={post.id}
+          post={post}
+          onLike={onLike}
+          onAddToCart={onAddToCart}
+          onAddComment={onAddComment}
+        />
+      ))}
     </section>
   );
 }
