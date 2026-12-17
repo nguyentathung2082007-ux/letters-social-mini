@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="260" rx="16" fill="url(#bg4)"/>
+  <path d="M150 48 L112 72 L94 114 L132 128 L142 104 L142 214 L258 214 L258 104 L268 128 L306 114 L288 72 L250 48 Q200 74 150 48 Z" fill="url(#shirt)"/>
+  <path d="M168 54 Q200 80 232 54" fill="none" stroke="#38bdf8" stroke-width="4"/>
+  <text x="200" y="128" text-anchor="middle" fill="#60a5fa" font-family="Arial" font-size="16" font-weight="bold">ITC DEV</text>
+  <rect x="170" y="142" width="60" height="5" rx="2.5" fill="#94a3b8"/>
+</svg>
