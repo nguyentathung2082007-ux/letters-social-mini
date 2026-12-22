@@ -1,16 +1,35 @@
 import { useEffect } from "react";
 import PostCard from "./PostCard";
 
-function NewsFeed({ posts, onLike, onAddToCart, onAddComment }) {
+function NewsFeed({
+  posts,
+  onLike,
+  onAddToCart,
+  onAddComment,
+  savedProductIds = [],
+  onToggleSave,
+  hasActiveFilter,
+  onResetFilters
+}) {
   useEffect(() => {
     console.log("NewsFeed mounted");
     return () => console.log("NewsFeed unmounted");
   }, []);
 
+  // Bài 1: Thông báo khi bảng tin trống (dùng if trước return)
   if (posts.length === 0) {
     return (
-      <div className="empty-state">
-        <p>Không tìm thấy bài đăng nào phù hợp.</p>
+      <div className="empty-feed">
+        <p>
+          {hasActiveFilter
+            ? "Không có bài viết nào khớp với bộ lọc hiện tại."
+            : "Chưa có bài viết nào. Hãy đăng bài đầu tiên!"}
+        </p>
+        {hasActiveFilter && onResetFilters && (
+          <button type="button" className="outline-btn" onClick={onResetFilters}>
+            Xóa bộ lọc
+          </button>
+        )}
       </div>
     );
   }
@@ -24,6 +43,8 @@ function NewsFeed({ posts, onLike, onAddToCart, onAddComment }) {
           onLike={onLike}
           onAddToCart={onAddToCart}
           onAddComment={onAddComment}
+          isSaved={post.product ? savedProductIds.includes(post.product.id) : false}
+          onToggleSave={onToggleSave}
         />
       ))}
     </section>

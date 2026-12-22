@@ -29,7 +29,17 @@ function Cart({ items, onIncrease, onDecrease, onRemove, onClear, onCheckout, on
           <ul className="cart-list">
             {items.map(item => (
               <li key={item.id} className="cart-item">
-                <img src={item.image} alt={item.name} className="cart-thumb" />
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="cart-thumb"
+                  loading="lazy"
+                  onError={e => {
+                    if (item.fallbackImage && e.currentTarget.src !== item.fallbackImage) {
+                      e.currentTarget.src = item.fallbackImage;
+                    }
+                  }}
+                />
 
                 <div className="cart-item-info">
                   <strong>{item.name}</strong>

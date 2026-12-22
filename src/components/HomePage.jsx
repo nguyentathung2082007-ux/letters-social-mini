@@ -24,7 +24,16 @@ function loadProfile() {
 }
 
 // Trang cá nhân kiểu thông tin bình thường, tối giản như trang hồ sơ trên Threads
-function HomePage({ totalPosts, totalLikes, totalComments, cartCount, onGoToFeed, onOpenCart }) {
+function HomePage({
+  totalPosts,
+  totalLikes,
+  totalComments,
+  cartCount,
+  savedCount,
+  onGoToFeed,
+  onOpenCart,
+  onOpenSaved
+}) {
   const [profile, setProfile] = useState(loadProfile);
   const [isEditing, setIsEditing] = useState(false);
 
@@ -71,7 +80,7 @@ function HomePage({ totalPosts, totalLikes, totalComments, cartCount, onGoToFeed
       <p className="profile-bio">{profile.bio}</p>
 
       <p className="profile-stats-line">
-        {totalPosts} bài đăng · {totalLikes} lượt thích · {totalComments} bình luận
+        {totalPosts} bài đăng · {totalLikes} lượt thích · {totalComments} bình luận · {savedCount} đã lưu
       </p>
 
       <div className="profile-btn-row">
@@ -80,6 +89,9 @@ function HomePage({ totalPosts, totalLikes, totalComments, cartCount, onGoToFeed
           onClick={() => setIsEditing(prev => !prev)}
         >
           {isEditing ? "Đóng chỉnh sửa" : "Chỉnh sửa trang cá nhân"}
+        </button>
+        <button className="outline-btn" onClick={onOpenSaved}>
+          Đã lưu ({savedCount})
         </button>
         <button className="outline-btn" onClick={onOpenCart}>
           Giỏ hàng ({cartCount})

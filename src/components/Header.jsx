@@ -1,5 +1,5 @@
 // Thanh điều hướng kiểu Threads hiện đại: icon SVG sắc nét + chữ rõ ràng trên máy tính, thanh tab đáy trên điện thoại
-function Header({ activeTab, onChangeTab, cartCount }) {
+function Header({ activeTab, onChangeTab, cartCount, savedCount }) {
   return (
     <aside className="sidebar">
       <div className="sidebar-brand" onClick={() => onChangeTab("feed")}>
@@ -31,6 +31,19 @@ function Header({ activeTab, onChangeTab, cartCount }) {
             <path d="m20 20-3.5-3.5" />
           </svg>
           <span className="nav-label">Tìm kiếm</span>
+        </button>
+
+        <button
+          className={activeTab === "saved" ? "nav-item active" : "nav-item"}
+          onClick={() => onChangeTab("saved")}
+        >
+          <span className="nav-icon-wrap">
+            <svg className="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M19 21 12 16 5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z" />
+            </svg>
+            {savedCount > 0 && <span className="nav-badge saved-badge">{savedCount}</span>}
+          </span>
+          <span className="nav-label">Đã lưu</span>
         </button>
 
         <button
