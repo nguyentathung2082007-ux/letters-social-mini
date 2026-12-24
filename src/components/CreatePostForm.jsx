@@ -4,8 +4,8 @@ import reactHandbookImg from "../assets/products/react-handbook.svg";
 const POST_TOPICS = ["Học tập", "Công nghệ", "Chia sẻ"];
 const PRODUCT_CATEGORIES = ["Thiết bị", "Phụ kiện", "Âm thanh", "Lưu trữ", "Tài liệu", "Đồng phục"];
 
-// Biểu mẫu tạo bài viết mới kèm kiểm tra hợp lệ (validation) và tùy chọn đính kèm sản phẩm
-function CreatePostForm({ onAddPost }) {
+// Biểu mẫu tạo bài viết mới: có validation, gửi bất đồng bộ (async/await) và chỉ reset khi POST thành công
+function CreatePostForm({ onAddPost, sending = false }) {
   const [author, setAuthor] = useState("Nguyễn Tất Hùng");
   const [topic, setTopic] = useState("Công nghệ");
   const [content, setContent] = useState("");
@@ -16,18 +16,19 @@ function CreatePostForm({ onAddPost }) {
   const [productImageUrl, setProductImageUrl] = useState("");
   const [error, setError] = useState("");
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    if (sending) return;
 
-    const trimmedAuthor = author.trim();
-    const trimmedContent = content.trim();
+    const cleanAuthor = author.trim();
+    const cleanContent = content.trim();
 
-    if (!trimmedAuthor) {
+    if (!cleanAuthor) {
       setError("Vui lòng nhập tên tác giả.");
       return;
     }
 
-    if (trimmedContent.length < 10) {
+    if (cleanContent.length < 10) {
       setError("Nội dung bài viết cần có ít nhất 10 ký tự.");
       return;
     }
@@ -61,26 +62,25 @@ function CreatePostForm({ onAddPost }) {
 
     const now = new Date();
     const time = now.toTimeString().slice(0, 5);
+    setError("");
 
-    onAddPost({
-      id: Date.now(),
-      author: trimmedAuthor,
+    // Bài tập nâng cao B: chờ kết quả POST; chỉ xóa Form khi gửi thành công, lỗi thì giữ nguyên để thử lại
+    const ok = await onAddPost({
+      author: cleanAuthor,
       role: "Thành viên",
       topic,
       time,
-      content: trimmedContent,
-      likes: 0,
-      liked: false,
-      product,
-      comments: []
+      content: cleanContent,
+      product
     });
 
-    setContent("");
-    setProductName("");
-    setProductPrice("");
-    setProductImageUrl("");
-    setAttachProduct(false);
-    setError("");
+    if (ok) {
+      setContent("");
+      setProductName("");
+      setProductPrice("");
+      setProductImageUrl("");
+      setAttachProduct(false);
+    }
   }
 
   return (
@@ -98,6 +98,7 @@ function CreatePostForm({ onAddPost }) {
           <input
             type="text"
             value={author}
+            disabled={sending}
             onChange={e => {
               setAuthor(e.target.value);
               if (error) setError("");
@@ -108,7 +109,11 @@ function CreatePostForm({ onAddPost }) {
 
         <label className="form-field">
           <span>Chủ đề</span>
-          <select value={topic} onChange={e => setTopic(e.target.value)}>
+          <select
+            value={topic}
+            disabled={sending}
+            onChange={e => setTopic(e.target.value)}
+          >
             {POST_TOPICS.map(item => (
               <option key={item} value={item}>
                 {item}
@@ -123,6 +128,7 @@ function CreatePostForm({ onAddPost }) {
         <textarea
           rows="3"
           value={content}
+          disabled={sending}
           onChange={e => {
             setContent(e.target.value);
             if (error) setError("");
@@ -135,6 +141,7 @@ function CreatePostForm({ onAddPost }) {
         <input
           type="checkbox"
           checked={attachProduct}
+          disabled={sending}
           onChange={e => {
             setAttachProduct(e.target.checked);
             if (error) setError("");
@@ -150,6 +157,7 @@ function CreatePostForm({ onAddPost }) {
             <input
               type="text"
               value={productName}
+              disabled={sending}
               onChange={e => setProductName(e.target.value)}
               placeholder="VD: Chuột không dây..."
             />
@@ -162,6 +170,7 @@ function CreatePostForm({ onAddPost }) {
               min="1000"
               step="1000"
               value={productPrice}
+              disabled={sending}
               onChange={e => setProductPrice(e.target.value)}
               placeholder="VD: 250000"
             />
@@ -171,6 +180,7 @@ function CreatePostForm({ onAddPost }) {
             <span>Danh mục</span>
             <select
               value={productCategory}
+              disabled={sending}
               onChange={e => setProductCategory(e.target.value)}
             >
               {PRODUCT_CATEGORIES.map(cat => (
@@ -186,6 +196,7 @@ function CreatePostForm({ onAddPost }) {
             <input
               type="url"
               value={productImageUrl}
+              disabled={sending}
               onChange={e => setProductImageUrl(e.target.value)}
               placeholder="https://images.unsplash.com/..."
             />
@@ -194,8 +205,8 @@ function CreatePostForm({ onAddPost }) {
       )}
 
       <div className="form-actions">
-        <button type="submit" className="black-btn">
-          Đăng bài viết
+        <button type="submit" className="black-btn" disabled={sending}>
+          {sending ? "Đang gửi lên API..." : "Đăng bài viết"}
         </button>
       </div>
     </form>

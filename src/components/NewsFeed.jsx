@@ -8,8 +8,13 @@ function NewsFeed({
   onAddComment,
   savedProductIds = [],
   onToggleSave,
+  onQuickView,
+  followingAuthors = [],
+  onToggleFollow,
+  onSelectAuthor,
   hasActiveFilter,
-  onResetFilters
+  onResetFilters,
+  emptyMessage
 }) {
   useEffect(() => {
     console.log("NewsFeed mounted");
@@ -21,9 +26,10 @@ function NewsFeed({
     return (
       <div className="empty-feed">
         <p>
-          {hasActiveFilter
-            ? "Không có bài viết nào khớp với bộ lọc hiện tại."
-            : "Chưa có bài viết nào. Hãy đăng bài đầu tiên!"}
+          {emptyMessage ||
+            (hasActiveFilter
+              ? "Không có bài viết nào khớp với bộ lọc hiện tại."
+              : "Chưa có bài viết nào. Hãy đăng bài đầu tiên!")}
         </p>
         {hasActiveFilter && onResetFilters && (
           <button type="button" className="outline-btn" onClick={onResetFilters}>
@@ -45,6 +51,10 @@ function NewsFeed({
           onAddComment={onAddComment}
           isSaved={post.product ? savedProductIds.includes(post.product.id) : false}
           onToggleSave={onToggleSave}
+          onQuickView={onQuickView}
+          isFollowing={followingAuthors.includes(post.author)}
+          onToggleFollow={onToggleFollow}
+          onSelectAuthor={onSelectAuthor}
         />
       ))}
     </section>

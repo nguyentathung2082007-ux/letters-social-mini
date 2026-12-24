@@ -7,7 +7,18 @@ function getInitials(name) {
 }
 
 // Bài đăng phong cách Threads: hỗ trợ Xem thêm/Thu gọn (Bài 3), nhãn chủ đề, Thích/Bỏ thích (Bài 5), sản phẩm và bình luận
-function PostCard({ post, onLike, onAddToCart, onAddComment, isSaved, onToggleSave }) {
+function PostCard({
+  post,
+  onLike,
+  onAddToCart,
+  onAddComment,
+  isSaved,
+  onToggleSave,
+  onQuickView,
+  isFollowing,
+  onToggleFollow,
+  onSelectAuthor
+}) {
   const { product } = post;
 
   // Bài 3: Xem thêm / Thu gọn nội dung dài trên 120 ký tự
@@ -34,21 +45,49 @@ function PostCard({ post, onLike, onAddToCart, onAddComment, isSaved, onToggleSa
     setTimeout(() => setAdded(false), 1200);
   }
 
+  const isSelf = post.author.trim().toLowerCase() === "nguyễn tất hùng";
+
   return (
     <article className="thread-post">
       <div className="thread-left">
-        <div className="thread-avatar">{getInitials(post.author)}</div>
+        <div
+          className="thread-avatar clickable"
+          title={`Xem bài viết của ${post.author}`}
+          onClick={() => onSelectAuthor && onSelectAuthor(post.author)}
+        >
+          {getInitials(post.author)}
+        </div>
         {(showComments || post.comments.length > 0) && <div className="thread-line" />}
       </div>
 
       <div className="thread-right">
         <div className="thread-meta">
           <div className="thread-author-row">
-            <strong>{post.author}</strong>
+            <strong
+              className="author-link clickable"
+              title={`Xem tất cả bài đăng của ${post.author}`}
+              onClick={() => onSelectAuthor && onSelectAuthor(post.author)}
+            >
+              {post.author}
+            </strong>
             <span className="thread-role">{post.role}</span>
             {post.topic && <span className="thread-topic">{post.topic}</span>}
+            {String(post.id).startsWith("api-") && (
+              <span className="api-source-badge">REST API</span>
+            )}
           </div>
-          <span className="thread-time">{post.time}</span>
+          <div className="thread-meta-right">
+            {!isSelf && onToggleFollow && (
+              <button
+                type="button"
+                className={isFollowing ? "follow-btn following" : "follow-btn"}
+                onClick={() => onToggleFollow(post.author)}
+              >
+                {isFollowing ? "Đang theo dõi" : "+ Theo dõi"}
+              </button>
+            )}
+            <span className="thread-time">{post.time}</span>
+          </div>
         </div>
 
         <p className="thread-text">
@@ -73,8 +112,10 @@ function PostCard({ post, onLike, onAddToCart, onAddComment, isSaved, onToggleSa
             <img
               src={product.image}
               alt={product.name}
-              className="thread-product-img"
+              className="thread-product-img clickable"
               loading="lazy"
+              title="Bấm để xem nhanh sản phẩm"
+              onClick={() => onQuickView && onQuickView(post)}
               onError={e => {
                 if (product.fallbackImage && e.currentTarget.src !== product.fallbackImage) {
                   e.currentTarget.src = product.fallbackImage;
@@ -86,7 +127,13 @@ function PostCard({ post, onLike, onAddToCart, onAddComment, isSaved, onToggleSa
                 <span className="thread-tag">{product.category}</span>
                 <span className="thread-stock">{product.stock}</span>
               </div>
-              <h4>{product.name}</h4>
+              <h4
+                className="clickable"
+                title="Bấm để xem nhanh sản phẩm"
+                onClick={() => onQuickView && onQuickView(post)}
+              >
+                {product.name}
+              </h4>
               <div className="thread-product-bottom">
                 <strong className="thread-price">{product.price.toLocaleString("vi-VN")}đ</strong>
                 <button

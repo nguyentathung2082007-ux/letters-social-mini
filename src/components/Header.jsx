@@ -1,17 +1,21 @@
-// Thanh điều hướng kiểu Threads hiện đại: icon SVG sắc nét + chữ rõ ràng trên máy tính, thanh tab đáy trên điện thoại
-function Header({ activeTab, onChangeTab, cartCount, savedCount }) {
+// Thanh điều hướng Letters 4.0: icon SVG sắc nét, badge thông báo và nút chuyển chế độ Sáng/Tối
+function Header({ activeTab, onChangeTab, cartCount, savedCount, theme, onToggleTheme }) {
   return (
     <aside className="sidebar">
       <div className="sidebar-brand" onClick={() => onChangeTab("feed")}>
         <div className="sidebar-logo">@</div>
         <div className="brand-text">
-          <strong>Letters</strong>
-          <span>Social &amp; Shop</span>
+          <div className="brand-title-row">
+            <strong>Letters</strong>
+            <span className="brand-version">4.0</span>
+          </div>
+          <span>Social &amp; Tech Shop</span>
         </div>
       </div>
 
       <nav className="sidebar-nav">
         <button
+          type="button"
           className={activeTab === "feed" ? "nav-item active" : "nav-item"}
           onClick={() => onChangeTab("feed")}
         >
@@ -23,6 +27,7 @@ function Header({ activeTab, onChangeTab, cartCount, savedCount }) {
         </button>
 
         <button
+          type="button"
           className={activeTab === "search" ? "nav-item active" : "nav-item"}
           onClick={() => onChangeTab("search")}
         >
@@ -34,6 +39,7 @@ function Header({ activeTab, onChangeTab, cartCount, savedCount }) {
         </button>
 
         <button
+          type="button"
           className={activeTab === "saved" ? "nav-item active" : "nav-item"}
           onClick={() => onChangeTab("saved")}
         >
@@ -47,6 +53,7 @@ function Header({ activeTab, onChangeTab, cartCount, savedCount }) {
         </button>
 
         <button
+          type="button"
           className={activeTab === "cart" ? "nav-item active" : "nav-item"}
           onClick={() => onChangeTab("cart")}
         >
@@ -61,6 +68,7 @@ function Header({ activeTab, onChangeTab, cartCount, savedCount }) {
         </button>
 
         <button
+          type="button"
           className={activeTab === "profile" ? "nav-item active" : "nav-item"}
           onClick={() => onChangeTab("profile")}
         >
@@ -71,6 +79,30 @@ function Header({ activeTab, onChangeTab, cartCount, savedCount }) {
           <span className="nav-label">Cá nhân</span>
         </button>
       </nav>
+
+      {/* Nút chuyển đổi giao diện Sáng / Tối */}
+      <div className="sidebar-footer">
+        <button
+          type="button"
+          className="theme-toggle-btn"
+          onClick={onToggleTheme}
+          title={theme === "dark" ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối"}
+        >
+          {theme === "dark" ? (
+            <svg className="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+          ) : (
+            <svg className="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+          )}
+          <span className="nav-label">
+            {theme === "dark" ? "Chế độ sáng" : "Chế độ tối"}
+          </span>
+        </button>
+      </div>
     </aside>
   );
 }
