@@ -222,6 +222,10 @@ body {
   background: var(--saved-amber);
 }
 
+.msg-badge {
+  background: #0ea5e9;
+}
+
 /* Bố cục 2 cột (Feed giữa + Cột phải khám phá) */
 .workspace-layout {
   margin-left: 228px;
@@ -1182,6 +1186,11 @@ button:disabled {
   color: var(--saved-amber);
 }
 
+.thread-action-btn.inbox-btn:hover {
+  color: #0ea5e9;
+  background: rgba(14, 165, 233, 0.12);
+}
+
 .action-svg {
   width: 18px;
   height: 18px;
@@ -1781,6 +1790,1300 @@ button:disabled {
   border-radius: 999px;
 }
 
+/* Mini-tabs Followers / Following trên Trang cá nhân */
+.mini-tab-group {
+  display: inline-flex;
+  gap: 6px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  padding: 3px;
+  border-radius: 10px;
+}
+
+.mini-tab {
+  background: transparent;
+  color: var(--text-muted);
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mini-tab.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.chip-follow-btn {
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.chip-follow-btn.active {
+  background: rgba(5, 150, 105, 0.14);
+  color: var(--success);
+}
+
+/* Trang cá nhân đầy đủ của người đăng bài (UserProfileView) */
+.user-profile-header {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.user-profile-cover {
+  height: 112px;
+  background: linear-gradient(125deg, #0f172a 0%, #4f46e5 55%, #0ea5e9 100%);
+  padding: 14px 20px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.cover-back-btn {
+  background: rgba(15, 23, 42, 0.55);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.cover-back-btn:hover {
+  background: rgba(15, 23, 42, 0.8);
+}
+
+.user-profile-body {
+  padding: 0 24px 20px;
+}
+
+.user-profile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: -36px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.user-profile-avatar {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+  border: 4px solid var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
+}
+
+.user-profile-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.user-profile-meta h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.user-profile-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.user-profile-stats strong {
+  color: var(--text);
+}
+
+/* 3 tab nội dung trong trang cá nhân: Bài viết | Bán hàng | Clip Watch */
+.profile-content-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border-light);
+}
+
+.profile-content-tab {
+  position: relative;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 13px 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.profile-content-tab:hover {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.profile-content-tab.active {
+  color: var(--text);
+}
+
+.profile-content-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #4f46e5, #06b6d4);
+}
+
+.profile-shop-panel,
+.profile-clips-panel {
+  padding: 20px;
+}
+
+.profile-shop-grid,
+.profile-clips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.profile-shop-card,
+.profile-clip-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface-soft);
+}
+
+.profile-shop-img {
+  width: 100%;
+  height: 156px;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-shop-body {
+  padding: 12px 14px;
+}
+
+.profile-shop-body h4 {
+  margin: 4px 0 6px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.profile-shop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.small-btn {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 999px;
+}
+
+.profile-clip-media {
+  position: relative;
+  background: #09090b;
+}
+
+.profile-clip-video {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-clip-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  background: rgba(9, 9, 11, 0.72);
+  padding: 3px 8px;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.profile-clip-body {
+  padding: 12px 14px;
+}
+
+.profile-clip-body p {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.profile-clip-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Giao diện TikTok Watch cuộn dọc từng clip */
+.watch-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.watch-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--surface-soft);
+  flex-wrap: wrap;
+}
+
+.watch-filter-pills,
+.watch-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.watch-add-form {
+  margin: 12px 18px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.watch-add-form h4 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.watch-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tiktok-viewport-wrap {
+  position: relative;
+}
+
+.tiktok-scroller {
+  height: 74vh;
+  min-height: 540px;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  background: #09090b;
+}
+
+.tiktok-clip {
+  height: 74vh;
+  min-height: 540px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  padding: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tiktok-stage {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #111115;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+.tiktok-video,
+.tiktok-iframe,
+.tiktok-fallback-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  display: block;
+}
+
+.tiktok-fallback-img {
+  transition: transform 10s linear;
+}
+
+.tiktok-fallback-img.playing {
+  transform: scale(1.1);
+}
+
+.tiktok-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.45) 0%,
+    transparent 28%,
+    transparent 52%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+  pointer-events: none;
+}
+
+.tiktok-top-bar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.tiktok-cat-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(8px);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.tiktok-cat-pill.ad {
+  background: rgba(245, 158, 11, 0.9);
+  color: #09090b;
+}
+
+.tiktok-views {
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+  background: rgba(0, 0, 0, 0.48);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.tiktok-play-icon {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(10px);
+  color: white;
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 5px;
+  pointer-events: none;
+}
+
+.tiktok-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.tiktok-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #f43f5e);
+  animation: watchProgress 12s linear infinite;
+}
+
+.tiktok-right-rail {
+  position: absolute;
+  right: 12px;
+  bottom: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.tiktok-avatar-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.tiktok-avatar-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  padding: 0;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  color: white;
+  border: 2px solid white;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-plus {
+  position: absolute;
+  bottom: -9px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  background: #f43f5e;
+  color: white;
+  border: 2px solid #09090b;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.avatar-plus:hover {
+  background: #e11d48;
+  transform: scale(1.1);
+}
+
+.avatar-plus.following {
+  background: #10b981;
+  font-size: 11px;
+}
+
+.avatar-plus.following:hover {
+  background: #059669;
+}
+
+.tiktok-action-btn {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(8px);
+  color: white;
+  width: 48px;
+  padding: 7px 4px;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.tiktok-action-btn:hover {
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.tiktok-action-btn.liked {
+  color: #fb7185;
+}
+
+.tiktok-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.tiktok-action-btn small {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.tiktok-bottom-info {
+  position: absolute;
+  left: 14px;
+  right: 72px;
+  bottom: 14px;
+  color: white;
+}
+
+.tiktok-author-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.tiktok-author-btn {
+  background: transparent;
+  color: white;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tiktok-author-btn:hover {
+  background: transparent;
+  text-decoration: underline;
+}
+
+.tiktok-role {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.tiktok-follow-pill {
+  background: #f43f5e;
+  color: white;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tiktok-follow-pill.following {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.tiktok-caption-text {
+  margin: 0 0 6px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.tiktok-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #7dd3fc;
+  margin-bottom: 10px;
+}
+
+/* Giỏ hàng TikTok Shop gắn trực tiếp trên clip */
+.tiktok-shop-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  padding: 8px 10px;
+}
+
+.tiktok-shop-thumb {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.tiktok-shop-detail {
+  flex: 1;
+  min-width: 0;
+}
+
+.tiktok-shop-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fde047;
+}
+
+.tiktok-shop-detail strong {
+  display: block;
+  font-size: 12px;
+  color: white;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tiktok-shop-price {
+  font-size: 12px;
+  font-weight: 700;
+  color: #34d399;
+}
+
+.tiktok-buy-btn {
+  background: #f43f5e;
+  color: white;
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tiktok-buy-btn:hover {
+  background: #e11d48;
+}
+
+.tiktok-buy-btn.added {
+  background: #059669;
+}
+
+.tiktok-scroll-nav {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 5;
+}
+
+.scroll-step-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 13px;
+}
+
+.scroll-step-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Ngăn kéo bình luận trượt lên kiểu TikTok */
+.tiktok-comment-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 62%;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 18px 18px 0 0;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.4);
+  animation: toastSlideIn 0.2s ease-out;
+}
+
+.tiktok-comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 14px;
+}
+
+.sheet-close-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--surface-hover);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.tiktok-comment-list {
+  list-style: none;
+  padding: 12px 16px;
+  margin: 0;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tiktok-comment-empty {
+  text-align: center;
+  padding: 28px 10px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.tiktok-comment-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.tiktok-comment-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.tiktok-comment-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.tiktok-comment-meta span {
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+.tiktok-comment-text p {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.tiktok-comment-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border-light);
+}
+
+.tiktok-comment-form input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.tiktok-comment-form input:focus {
+  border-color: var(--accent);
+}
+
+.tiktok-send-btn {
+  background: #f43f5e;
+  color: white;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tiktok-send-btn:hover {
+  background: #e11d48;
+}
+
+/* Ngăn kéo Share Video & Thanh Share Sản phẩm */
+.tiktok-action-btn.saved-clip {
+  color: #fbbf24;
+}
+
+.tiktok-share-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 18px 18px 0 0;
+  z-index: 12;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+  animation: toastSlideIn 0.2s ease-out;
+}
+
+.share-options-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 16px;
+}
+
+.share-option-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 8px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.share-option-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.share-option-card.active {
+  border-color: var(--saved-amber);
+  color: var(--saved-amber);
+}
+
+.share-option-icon {
+  font-size: 22px;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.share-option-card strong {
+  font-size: 12px;
+}
+
+.share-option-card small {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.product-share-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.share-mini-btn {
+  background: var(--surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.share-mini-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.saved-sub-tabs {
+  display: inline-flex;
+  gap: 6px;
+  margin: 14px 0 6px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.saved-videos-grid {
+  margin-top: 12px;
+}
+
+.saved-video-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Giao diện Tin nhắn kiểu Telegram (MessagesPage) */
+.tg-shell {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  height: 76vh;
+  min-height: 540px;
+}
+
+.tg-sidebar {
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-soft);
+  min-height: 0;
+}
+
+.tg-sidebar-top {
+  display: flex;
+  gap: 6px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.tg-search-input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.tg-new-group-btn {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.tg-group-form {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.tg-group-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+}
+
+.tg-folders {
+  display: flex;
+  gap: 4px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-light);
+  overflow-x: auto;
+}
+
+.tg-folder-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tg-folder-btn.active {
+  background: var(--accent);
+  color: white;
+}
+
+.tg-folder-badge {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 10px;
+}
+
+.tg-chat-list {
+  list-style: none;
+  padding: 6px;
+  margin: 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.tg-empty-list {
+  text-align: center;
+  padding: 24px 12px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.tg-chat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.tg-chat-item:hover {
+  background: var(--surface-hover);
+}
+
+.tg-chat-item.active {
+  background: var(--accent-soft);
+}
+
+.tg-avatar {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tg-avatar.group {
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  font-size: 17px;
+}
+
+.tg-avatar.trade {
+  background: linear-gradient(135deg, #059669, #10b981);
+}
+
+.tg-online-dot {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 2px solid var(--surface);
+}
+
+.tg-chat-preview {
+  flex: 1;
+  min-width: 0;
+}
+
+.tg-chat-top,
+.tg-chat-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.tg-chat-top strong {
+  font-size: 13px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tg-chat-top span {
+  font-size: 10px;
+  color: var(--text-light);
+}
+
+.tg-chat-bottom p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tg-unread-pill {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Khung chat phải */
+.tg-room {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--surface);
+}
+
+.tg-room-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.tg-room-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tg-room-user strong {
+  display: block;
+  font-size: 14px;
+}
+
+.tg-room-user span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.tg-profile-btn {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.tg-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface-soft);
+}
+
+.tg-msg-row {
+  display: flex;
+}
+
+.tg-msg-row.me {
+  justify-content: flex-end;
+}
+
+.tg-msg-row.other {
+  justify-content: flex-start;
+}
+
+.tg-bubble {
+  max-width: 78%;
+  padding: 9px 13px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+}
+
+.tg-msg-row.me .tg-bubble {
+  background: linear-gradient(135deg, #4f46e5, #2563eb);
+  border-color: transparent;
+  color: white;
+}
+
+.tg-sender-name {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.tg-bubble p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.tg-msg-time {
+  display: block;
+  text-align: right;
+  font-size: 10px;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+.tg-product-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 6px 8px;
+  margin-bottom: 8px;
+}
+
+.tg-product-card img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.tg-product-card strong {
+  display: block;
+  font-size: 12px;
+}
+
+.tg-product-card span {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tg-quick-replies {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px 0;
+  flex-wrap: wrap;
+}
+
+.tg-quick-chip {
+  background: var(--surface-soft);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 11px;
+}
+
+.tg-quick-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tg-composer {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  border-top: 1px solid var(--border-light);
+}
+
+.tg-composer input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.tg-composer input:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
 .profile-avatar {
   background: linear-gradient(135deg, #4f46e5, #06b6d4);
   color: white;
@@ -2285,6 +3588,39 @@ button {
 
   .author-spotlight {
     padding: 12px 16px;
+  }
+
+  .tg-shell {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .tg-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+    max-height: 260px;
+  }
+
+  .tg-room {
+    min-height: 400px;
+  }
+
+  .profile-shop-grid,
+  .profile-clips-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tiktok-scroll-nav {
+    display: none;
+  }
+
+  .tiktok-clip {
+    padding: 8px;
+  }
+
+  .nav-item {
+    padding: 6px 6px;
+    font-size: 10px;
   }
 
   .reply-name-input {

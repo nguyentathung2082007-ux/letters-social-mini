@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { MY_FOLLOWERS } from "../data/socialData";
 
 const PROFILE_KEY = "letters_profile";
 
@@ -46,6 +47,7 @@ function HomePage({
 }) {
   const [profile, setProfile] = useState(loadProfile);
   const [isEditing, setIsEditing] = useState(false);
+  const [followTab, setFollowTab] = useState("followers"); // "followers" | "following"
 
   useEffect(() => {
     localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
@@ -123,13 +125,21 @@ function HomePage({
 
         {/* Thanh số liệu cá nhân tương tác được */}
         <div className="profile-metrics">
-          <button type="button" className="metric-pill" onClick={onGoToFollowingFeed}>
+          <button
+            type="button"
+            className="metric-pill"
+            onClick={() => setFollowTab("followers")}
+          >
+            <strong>{MY_FOLLOWERS.length}</strong>
+            <span>Người theo dõi</span>
+          </button>
+          <button
+            type="button"
+            className="metric-pill"
+            onClick={() => setFollowTab("following")}
+          >
             <strong>{followingAuthors.length}</strong>
             <span>Đang theo dõi</span>
-          </button>
-          <button type="button" className="metric-pill" onClick={onGoToFeed}>
-            <strong>{totalPosts}</strong>
-            <span>Bài đăng</span>
           </button>
           <button type="button" className="metric-pill" onClick={onOpenSaved}>
             <strong>{savedCount}</strong>
@@ -142,7 +152,7 @@ function HomePage({
         </div>
 
         <p className="profile-stats-line">
-          Tổng tương tác cộng đồng: {totalLikes} lượt thích · {totalComments} bình luận
+          {totalPosts} bài đăng cộng đồng · {totalLikes} lượt thích · {totalComments} bình luận
         </p>
 
         {/* Form chỉnh sửa hồ sơ */}
@@ -196,18 +206,60 @@ function HomePage({
           </form>
         )}
 
-        {/* Danh sách tài khoản bạn đang theo dõi */}
+        {/* Danh sách Người theo dõi (Followers) & Đang theo dõi (Following) */}
         <div className="profile-info-section">
           <div className="section-title-row">
-            <h3>Đang theo dõi ({followingAuthors.length})</h3>
+            <div className="mini-tab-group">
+              <button
+                type="button"
+                className={followTab === "followers" ? "mini-tab active" : "mini-tab"}
+                onClick={() => setFollowTab("followers")}
+              >
+                Người theo dõi ({MY_FOLLOWERS.length})
+              </button>
+              <button
+                type="button"
+                className={followTab === "following" ? "mini-tab active" : "mini-tab"}
+                onClick={() => setFollowTab("following")}
+              >
+                Đang theo dõi ({followingAuthors.length})
+              </button>
+            </div>
+
             {followingAuthors.length > 0 && (
               <button type="button" className="link-inline-btn" onClick={onGoToFollowingFeed}>
-                Xem bảng tin theo dõi →
+                Bảng tin theo dõi →
               </button>
             )}
           </div>
 
-          {followingAuthors.length === 0 ? (
+          {followTab === "followers" ? (
+            <div className="following-chips">
+              {MY_FOLLOWERS.map(person => {
+                const isFollowingBack = followingAuthors.includes(person.name);
+                return (
+                  <div key={person.name} className="following-chip">
+                    <button
+                      type="button"
+                      className="following-chip-name"
+                      onClick={() => onSelectAuthor(person.name)}
+                      title={`Xem trang cá nhân của ${person.name}`}
+                    >
+                      <span className="chip-avatar">{getInitials(person.name)}</span>
+                      <span>{person.name}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={isFollowingBack ? "chip-follow-btn active" : "chip-follow-btn"}
+                      onClick={() => onToggleFollow(person.name)}
+                    >
+                      {isFollowingBack ? "Bạn bè" : "+ Theo dõi lại"}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          ) : followingAuthors.length === 0 ? (
             <p className="muted-note">
               Bạn chưa theo dõi tài khoản nào. Hãy bấm <strong>+ Theo dõi</strong> ở bảng tin để cập nhật bài đăng của họ nhé!
             </p>

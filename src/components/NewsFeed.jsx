@@ -12,6 +12,8 @@ function NewsFeed({
   followingAuthors = [],
   onToggleFollow,
   onSelectAuthor,
+  onStartChat,
+  onShareProduct,
   hasActiveFilter,
   onResetFilters,
   emptyMessage
@@ -55,6 +57,8 @@ function NewsFeed({
           isFollowing={followingAuthors.includes(post.author)}
           onToggleFollow={onToggleFollow}
           onSelectAuthor={onSelectAuthor}
+          onStartChat={onStartChat}
+          onShareProduct={onShareProduct}
         />
       ))}
     </section>

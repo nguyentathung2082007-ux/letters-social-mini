@@ -1,5 +1,14 @@
 // Modal xem nhanh sản phẩm với ảnh lớn, thông tin người đăng, nút Lưu và Thêm vào giỏ
-function ProductModal({ post, isSaved, onClose, onToggleSave, onAddToCart }) {
+function ProductModal({
+  post,
+  isSaved,
+  onClose,
+  onToggleSave,
+  onAddToCart,
+  onStartChat,
+  onSelectAuthor,
+  onShareProduct
+}) {
   if (!post || !post.product) return null;
 
   const { product } = post;
@@ -37,7 +46,17 @@ function ProductModal({ post, isSaved, onClose, onToggleSave, onAddToCart }) {
 
           <h3>{product.name}</h3>
           <p className="modal-seller">
-            Đăng bởi <strong>{post.author}</strong> · {post.role} · {post.time}
+            Đăng bởi{" "}
+            <strong
+              className="author-link clickable"
+              onClick={() => {
+                onClose();
+                if (onSelectAuthor) onSelectAuthor(post.author);
+              }}
+            >
+              {post.author}
+            </strong>{" "}
+            · {post.role} · {post.time}
           </p>
           <p className="modal-desc">{post.content}</p>
 
@@ -50,6 +69,28 @@ function ProductModal({ post, isSaved, onClose, onToggleSave, onAddToCart }) {
             </div>
 
             <div className="modal-actions">
+              {onShareProduct && (
+                <button
+                  type="button"
+                  className="outline-btn"
+                  onClick={() => onShareProduct(post)}
+                  title="Sao chép link chia sẻ sản phẩm"
+                >
+                  🔗 Share
+                </button>
+              )}
+              {onStartChat && (
+                <button
+                  type="button"
+                  className="outline-btn"
+                  onClick={() => {
+                    onClose();
+                    onStartChat(post.author, product);
+                  }}
+                >
+                  💬 Inbox
+                </button>
+              )}
               <button
                 type="button"
                 className={isSaved ? "outline-btn saved-outline" : "outline-btn"}

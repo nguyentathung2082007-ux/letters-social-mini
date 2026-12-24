@@ -17,7 +17,9 @@ function PostCard({
   onQuickView,
   isFollowing,
   onToggleFollow,
-  onSelectAuthor
+  onSelectAuthor,
+  onStartChat,
+  onShareProduct
 }) {
   const { product } = post;
 
@@ -26,6 +28,7 @@ function PostCard({
   const isLongPost = post.content.length > 120;
 
   const [showComments, setShowComments] = useState(false);
+  const [showShareMenu, setShowShareMenu] = useState(false);
   const [commentAuthor, setCommentAuthor] = useState("Nguyễn Tất Hùng");
   const [commentText, setCommentText] = useState("");
   const [added, setAdded] = useState(false);
@@ -210,7 +213,91 @@ function PostCard({
               <span>{isSaved ? "Đã lưu" : "Lưu"}</span>
             </button>
           )}
+
+          {!isSelf && onStartChat && (
+            <button
+              type="button"
+              className="thread-action-btn inbox-btn"
+              onClick={() => onStartChat(post.author, product || null)}
+            >
+              <svg
+                className="action-svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="m22 2-7 20-4-9-9-4Z" />
+                <path d="M22 2 11 13" />
+              </svg>
+              <span>Inbox</span>
+            </button>
+          )}
+
+          {product && onShareProduct && (
+            <button
+              type="button"
+              className="thread-action-btn"
+              onClick={() => setShowShareMenu(prev => !prev)}
+            >
+              <svg
+                className="action-svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4" />
+              </svg>
+              <span>Chia sẻ</span>
+            </button>
+          )}
         </div>
+
+        {/* Khung chia sẻ nhanh sản phẩm: Sao chép link, Lưu sản phẩm, Gửi qua Inbox */}
+        {showShareMenu && product && (
+          <div className="product-share-bar">
+            <button
+              type="button"
+              className="share-mini-btn"
+              onClick={() => {
+                onShareProduct(post);
+                setShowShareMenu(false);
+              }}
+            >
+              🔗 Sao chép link sản phẩm
+            </button>
+            <button
+              type="button"
+              className="share-mini-btn"
+              onClick={() => {
+                onToggleSave(product.id);
+                setShowShareMenu(false);
+              }}
+            >
+              {isSaved ? "★ Bỏ lưu" : "☆ Lưu sản phẩm"}
+            </button>
+            {!isSelf && onStartChat && (
+              <button
+                type="button"
+                className="share-mini-btn"
+                onClick={() => {
+                  onStartChat(post.author, product);
+                  setShowShareMenu(false);
+                }}
+              >
+                💬 Gửi qua tin nhắn
+              </button>
+            )}
+          </div>
+        )}
 
         {!showComments && post.comments.length > 0 && (
           <button
